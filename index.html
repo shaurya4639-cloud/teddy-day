@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teddy Day 🧸</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top, #fff1f1, #f5b7c7 40%, #eaa0b5);
+  color:#4a2c2a;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+}
+.section.active{
+  display:flex;
+}
+
+/* ===== CARD ===== */
+.card{
+  background:rgba(255,255,255,0.45);
+  backdrop-filter: blur(8px);
+  padding:35px;
+  border-radius:30px;
+  max-width:560px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.18);
+}
+
+/* ===== BUTTON ===== */
+button{
+  margin-top:25px;
+  padding:14px 36px;
+  border:none;
+  border-radius:40px;
+  background:#ff7b9c;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+button:hover{
+  background:#ff5f86;
+}
+
+/* ===== FLOATING ELEMENTS (TOP TO BOTTOM) ===== */
+.float{
+  position:absolute;
+  top:-60px;
+  font-size:28px;
+  animation: fall linear infinite;
+  opacity:0.75;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-80px);
+  }
+  100%{
+    transform:translateY(120vh);
+  }
+}
+
+/* ===== TEDDY HUG ANIMATION ===== */
+.teddy{
+  font-size:90px;
+  animation: hugSoft 4s cubic-bezier(.4,0,.2,1) infinite;
+  display:inline-block;
+}
+@keyframes hugSoft{
+  0%{transform:scale(1) rotate(0deg);}
+  25%{transform:scale(1.06) rotate(-1deg);}
+  50%{transform:scale(1.12) rotate(1deg);}
+  75%{transform:scale(1.06) rotate(-1deg);}
+  100%{transform:scale(1) rotate(0deg);}
+}
+
+/* ===== GLOW NAME ===== */
+.glow{
+  font-size:58px;
+  animation: glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 12px #ff8fa3;}
+  to{text-shadow:0 0 32px #ff4d6d;}
+}
+
+/* ===== GIF ===== */
+.hug-gif{
+  width:240px;
+  max-width:85%;
+  margin:20px auto;
+  border-radius:25px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+/* Floating from TOP */
+let items=["🧸","💖","✨","🌸","🤍"];
+for(let i=0;i<45;i++){
+  let f=document.createElement("div");
+  f.className="float";
+  f.innerText=items[Math.floor(Math.random()*items.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(7+Math.random()*6)+"s";
+  f.style.animationDelay=(Math.random()*5)+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="section active" id="p1">
+  <div class="card">
+    <div class="teddy">🧸</div>
+    <h1> This teddy is only for you</h1>
+    <p style="margin-top:12px">
+      kya re chikaniiiii, HAPPY TEDDY DAY 💖
+    </p>
+    <button onclick="start()">Come closer 🤗</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="p2">
+  <div class="card">
+    <div class="teddy">🧸</div>
+    <p style="font-size:18px;line-height:1.7">
+      Hi Baby Girl 💖<br><br>
+      Jab tum sad hoti ho, mujhe hug kar lena — main itna soft hoon ki bra ka strap bhi insecure feel kare 😏
+Tum dark romance padhti ho, par trust karo… main utna dangerous nahi, bas thoda over-possessive teddy type hoon
+    </p>
+    <button onclick="go(3)">Aur bhi hai… 🤍</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="section" id="p3">
+  <div class="card">
+    <h1>🫂</h1>
+    <p style="font-size:20px;line-height:1.8">
+      On Teddy Day, just remember — you are always safe in my hugs, even if I’m far away
+And no matter what, you’ll always have someone quietly cheering for you. 🤍💖
+    </p>
+    <button onclick="go(4)">Ek promise…</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="section" id="p4">
+  <div class="card">
+    <p style="font-size:20px;line-height:1.8">
+      Chahe din achha ho ya bura,<br>
+      chahe tum thak jao ya bas chup rehna chaho…<br><br>
+      main tumhare comfort ka reason ban ke rahunga 🤍
+    </p>
+    <button onclick="go(5)">Last hug 🧸</button>
+  </div>
+</div>
+
+<!-- PAGE 5 (FINAL) -->
+<div class="section" id="p5">
+  <div class="card">
+    <div class="glow">Baby Girl 🧸💖</div>
+
+    <img src="hug.gif" class="hug-gif" alt="hug">
+
+    <p style="margin-top:18px;font-size:18px;line-height:1.8">
+      Happy Teddy Day 🤍<br>
+      Jab bhi comfort chahiye,<br>
+      samajh lena yahin se ek hug aa raha hai 🫂
+    </p>
+  </div>
+</div>
+
+<script>
+function start(){
+  document.getElementById("music").play();
+  go(2);
+}
+function go(n){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
+</script>
+
+</body>
+</html>
